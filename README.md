@@ -6,9 +6,15 @@ A fan-made, cel-shaded Pyra from *Xenoblade Chronicles 2*. She blinks, waves, ru
 
 **[下载安装包 · Download ZIP](https://github.com/hqc135/pyra-codex-pet/releases/latest/download/Pyra-Cel.zip)** · [动画分帧 / All frames](preview/frames.png) · [校验值 / SHA-256](https://github.com/hqc135/pyra-codex-pet/releases/latest/download/SHA256SUMS)
 
-<p align="center">
-  <img src="preview/pyra.gif" width="192" height="208" alt="焰眨眼、跑动、招手、跳跃并转头看向不同方向">
-</p>
+## v1.1.0 · 画面优化 / Clearer sprites
+
+新版从原始动作图重新取样，减少重复缩放。待机首帧中，焰的高度从 183 像素增加到 200 像素。每帧仍为 192 × 208 像素，大幅放大时仍会变柔和。
+
+The new sheet uses more of each 192 × 208 cell. Pyra stands 200 pixels tall in the first idle frame, up from 183. The frame size is unchanged, so large zoom levels will still soften the artwork.
+
+| [v1.0.0](https://github.com/hqc135/pyra-codex-pet/releases/tag/v1.0.0) | [v1.1.0](https://github.com/hqc135/pyra-codex-pet/releases/tag/v1.1.0) |
+| --- | --- |
+| ![Original animation](https://raw.githubusercontent.com/hqc135/pyra-codex-pet/v1.0.0/preview/pyra.gif) | ![Optimized animation](preview/pyra.gif) |
 
 ## 安装
 
@@ -17,13 +23,15 @@ A fan-made, cel-shaded Pyra from *Xenoblade Chronicles 2*. She blinks, waves, ru
 - **使用本地宠物目录的 Codex**　将两个文件解压到 `~/.codex/pets/pyra-cel/`。Windows 对应 `%USERPROFILE%\.codex\pets\pyra-cel\`。自定义过 `CODEX_HOME` 的用户请在该目录的 `pets` 下创建 `pyra-cel`。打开桌宠选择器，选择「焰 · 赛璐璐版」。
 - **使用账号宠物库的客户端**　解压后把 `spritesheet.webp` 作为附件发给支持自定义桌宠的助手，要求按原图集添加并启用「焰 · 赛璐璐版」。账号宠物库与本地目录可能不会自动同步。
 
-如果已有名为 `pyra-cel` 的文件夹，请先备份。原像素版可以保留在自己的 `pyra` 文件夹里。
+**从 v1.0.0 升级**　桌宠 ID 仍是 `pyra-cel`。本地用户先备份旧图集，再替换该目录下的 `spritesheet.webp` 即可。使用账号宠物库时，请明确要求用新图集更新已有的「焰 · 赛璐璐版」。原像素版「焰 / Pyra」可以保留。
 
 ## Installation
 
 Download **Pyra-Cel.zip** from [Releases](https://github.com/hqc135/pyra-codex-pet/releases/latest). For clients with local pet support, extract both files directly into `~/.codex/pets/pyra-cel/` or `$CODEX_HOME/pets/pyra-cel/`, then select **焰 · 赛璐璐版**. Back up any existing folder with the same ID first.
 
 For account-based pet libraries, attach the extracted `spritesheet.webp` to a chat with custom pet support and ask to import it as a new pet. The ZIP contains only the manifest and image.
+
+**Upgrading from v1.0.0**　Back up the old sheet and replace only `pyra-cel/spritesheet.webp`. For account-based libraries, ask to update the existing **焰 · 赛璐璐版** with the new sheet. The separate pixel-art edition can stay installed.
 
 ## 动作与图集 · Sprite layout
 
