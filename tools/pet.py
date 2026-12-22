@@ -1,4 +1,4 @@
-"""Check, unpack and package the Pyra Codex pet. Requires Python 3.10+ and Pillow."""
+"""Check and package the Pyra Codex pet. Requires Python 3.10+ and Pillow."""
 
 import argparse
 import hashlib
@@ -37,60 +37,51 @@ def cells():
 
 def check(sheet):
     meta = json.loads((ROOT / "pet.json").read_text(encoding="utf-8"))
-    if meta["id"] != "pyra-cel" or meta["spritesheetPath"] != "spritesheet.webp":
+    if meta["id"] != "pyra-motion-hd" or meta["spritesheetPath"] != "spritesheet.webp":
         raise ValueError("Unexpected pet ID or sprite path")
     if not meta["displayName"].strip() or not meta["description"].strip():
         raise ValueError("Name and description are required")
     if sheet.stat().st_size > 20 * 1024 * 1024:
         raise ValueError("WebP exceeds 20 MiB")
     with Image.open(sheet) as image:
-        if (image.format, image.mode, image.size, image.n_frames) != ("WEBP", "RGBA", SIZE, 1):
-            raise ValueError(f"Expected a single transparent {SIZE} WebP")
-        alpha = image.getchannel("A")
-        for path, box in cells():
-            channel = alpha.crop(box)
-            if path is None:
-                if channel.getbbox():
-                    raise ValueError(f"Unused cell has visible pixels at {box}")
-            else:
-                low, high = channel.getextrema()
-                if low != 0 or high < 128:
-                    raise ValueError(f"Missing transparency or empty artwork in {path}")
-        return image.copy()
-
-
-def unpack():
-    image = check(ROOT / "spritesheet.webp")
-    target = BUILD / "frames"
-    # Refuse to overwrite frames that someone may already be editing.
-    target.mkdir(parents=True, exist_ok=False)
-    for path, box in cells():
-        if path is not None:
-            destination = target / path
-            destination.parent.mkdir(exist_ok=True)
-            image.crop(box).save(destination)
-    print("Extracted 74 PNGs into build/frames")
-
-
-def compose():
-    image = Image.new("RGBA", SIZE)
-    for path, box in cells():
-        if path is not None:
-            with Image.open(BUILD / "frames" / path) as frame:
-                if frame.size != CELL or frame.mode != "RGBA":
-                    raise ValueError(f"Expected a {CELL} RGBA frame at {path}")
-                image.paste(frame, box)
-    sheet = BUILD / "spritesheet.webp"
-    image.save(sheet, lossless=True, method=6, exact=True)
-    if check(sheet).tobytes() != image.tobytes():
-        raise ValueError("WebP round trip changed pixels")
-    return sheet
+        if (image.format, image.mode, image.size, image.n_frames) != ("WEBP", "RGBA", SIZE, 166):
+            raise ValueError("Expected a transparent 1536 x 2288 WebP with 166 frames")
+        if image.info.get("loop") != 0 or meta.get("spriteVersionNumber") != 2:
+            raise ValueError("Expected an infinite loop and sprite version 2")
+        signatures = [set() for _ in range(5)]
+        fixed = {}
+        for index in range(image.n_frames):
+            image.seek(index)
+            image.load()
+            if image.info["duration"] != 40:
+                raise ValueError(f"Frame {index} must last 40 ms")
+            first = {}
+            for path, box in cells():
+                row, col = box[1] // CELL[1], box[0] // CELL[0]
+                tile = image.crop(box)
+                low, high = tile.getchannel("A").getextrema()
+                if path is None:
+                    if high:
+                        raise ValueError(f"Unexpected pixels at {box} in frame {index}")
+                    continue
+                if low or high < 128:
+                    raise ValueError(f"Invalid alpha in {path}, frame {index}")
+                digest = hashlib.sha256(tile.convert("RGBa").tobytes()).digest()
+                if row >= 5 or (row == 0 and col == 6):
+                    if fixed.setdefault(path, digest) != digest:
+                        raise ValueError(f"Static cell changed in {path}, frame {index}")
+                else:
+                    if first.setdefault(row, digest) != digest:
+                        raise ValueError(f"Unsynchronized {path}, frame {index}")
+                    signatures[row].add(digest)
+        if any(len(values) < 2 for values in signatures):
+            raise ValueError("An animated row is frozen")
 
 
 def package(sheet):
     check(sheet)
     BUILD.mkdir(exist_ok=True)
-    archive = BUILD / "Pyra-Cel.zip"
+    archive = BUILD / "Pyra-Motion.zip"
     files = {"pet.json": (ROOT / "pet.json").read_bytes(), "spritesheet.webp": sheet.read_bytes()}
     with ZipFile(archive, "w") as z:
         for name, data in files.items():
@@ -109,12 +100,10 @@ def package(sheet):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "unpack", "pack", "rebuild"])
+    parser.add_argument("command", choices=["check", "pack"])
     command = parser.parse_args().command
     if command == "check":
         check(ROOT / "spritesheet.webp")
-        print("OK: 73 animation poses, 1 neutral pose, 14 transparent cells")
-    elif command == "unpack":
-        unpack()
+        print("OK: 166 frames, 25 fps, 5 synchronized animation rows")
     else:
-        package(compose() if command == "rebuild" else ROOT / "spritesheet.webp")
+        package(ROOT / "spritesheet.webp")

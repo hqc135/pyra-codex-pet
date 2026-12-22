@@ -1,6 +1,7 @@
 {
-  "id": "pyra-cel",
-  "displayName": "焰 · 赛璐璐版",
-  "description": "焰会在待机时用两根食指来回弹火，目光跟着火苗移动。",
-  "spritesheetPath": "spritesheet.webp"
+  "id": "pyra-motion-hd",
+  "displayName": "焰 · 灵动版",
+  "description": "指尖弹火、眨眼招手、欢跃和双向奔跑。",
+  "spritesheetPath": "spritesheet.webp",
+  "spriteVersionNumber": 2
 }

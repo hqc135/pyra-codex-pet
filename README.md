@@ -1,43 +1,34 @@
-# 焰 · Pyra HD for Windows & Codex
+# 焰 · 灵动版 | Pyra Motion for Codex
 
-《异度神剑 2》焰的非官方 Q 版桌宠。v1.2.0 新增指尖弹火，两版可以独立使用。
+《异度神剑 2》焰的非官方 Q 版桌宠。v1.3.0 将指尖弹火、眨眼招手、跳跃和双向跑步放进同一张动态 WebP 图集。
 
-| Windows HD | Codex |
-| --- | --- |
-| ![Windows 指尖弹火](preview/fire.gif) | ![Codex 待机示意](preview/idle.gif) |
-| [下载 PyraHD.exe](https://github.com/hqc135/pyra-codex-pet/releases/latest/download/PyraHD.exe) | [下载 Pyra-Cel.zip](https://github.com/hqc135/pyra-codex-pet/releases/latest/download/Pyra-Cel.zip) |
+**[下载 Codex 灵动版 · Pyra-Motion.zip](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.3.0/Pyra-Motion.zip)** · [正式发布页](https://github.com/hqc135/pyra-codex-pet/releases/tag/v1.3.0) · [SHA-256](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.3.0/SHA256SUMS)
 
-**Windows 10 / 11**　运行 PyraHD.exe，右键选择「指尖弹火」即可观看 6.64 秒完整动作。支持拖动、滚轮缩放、鼠标跟随和待机自动播放。[使用和构建说明](windows/README.txt) · [源码](windows/) · [SHA-256](https://github.com/hqc135/pyra-codex-pet/releases/latest/download/SHA256SUMS)
+![招手、跳跃、向右跑、向左跑](preview/motion.gif)
 
-**Codex**　待机循环用 6 帧表现火苗来回弹跳，播放速度由客户端控制。保留中立姿势和其余动作。[查看透明图集](preview/frames.png)
+![指尖弹火待机预览](preview/idle.gif)
 
-Windows runs offline with .NET Framework 4.8. Right-click and select 指尖弹火 to play the full sequence. The independent Codex edition uses six idle frames.
+## 安装 · Installation
 
-## Codex 安装
+1. 下载并解压 Pyra-Motion.zip，将 pet.json 和 spritesheet.webp 放到同一目录。Windows 默认目录为 %USERPROFILE%\.codex\pets\pyra-motion-hd\，其他平台为 ~/.codex/pets/pyra-motion-hd/。如设置了 CODEX_HOME，使用该目录下的 pets/pyra-motion-hd/。
+2. 打开 Codex 桌宠选择器，选择 **焰 · 灵动版**。此版本使用独立 ID，可与旧赛璐璐版和像素版共存。部分客户端会自动同步到账号宠物库。
+3. 播放效果取决于客户端对动态 WebP 的支持。如果只显示静态画面，可改用 [v1.2.0 赛璐璐版](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.2.0/Pyra-Cel.zip)。
 
+Extract both files into ~/.codex/pets/pyra-motion-hd/ or $CODEX_HOME/pets/pyra-motion-hd/. Select **焰 · 灵动版**. Keep the animated WebP intact. The earlier pyra-cel edition can remain installed.
 
-下载上方的 `Pyra-Cel.zip`。压缩包里只有配置文件和透明图集，无需运行任何程序。
+## Windows HD · v1.2.0
 
-- **使用本地宠物目录的 Codex**　将两个文件解压到 `~/.codex/pets/pyra-cel/`。Windows 对应 `%USERPROFILE%\.codex\pets\pyra-cel\`。自定义过 `CODEX_HOME` 的用户请在该目录的 `pets` 下创建 `pyra-cel`。打开桌宠选择器，选择「焰 · 赛璐璐版」。
-- **使用账号宠物库的客户端**　解压后把 `spritesheet.webp` 作为附件发给支持自定义桌宠的助手，要求按原图集添加并启用「焰 · 赛璐璐版」。账号宠物库与本地目录可能不会自动同步。
+[独立版下载](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.2.0/PyraHD.exe) · [使用和构建说明](windows/README.txt) · [源码](windows/)
 
-**从旧版升级**　桌宠 ID 仍是 `pyra-cel`。本地用户先备份旧图集，再替换该目录下的 `spritesheet.webp` 即可。使用账号宠物库时，请明确要求用新图集更新已有的「焰 · 赛璐璐版」。原像素版「焰 / Pyra」可以保留。
-
-## Installation
-
-Download **Pyra-Cel.zip** from [Releases](https://github.com/hqc135/pyra-codex-pet/releases/latest). For clients with local pet support, extract both files directly into `~/.codex/pets/pyra-cel/` or `$CODEX_HOME/pets/pyra-cel/`, then select **焰 · 赛璐璐版**. Back up any existing folder with the same ID first.
-
-For account-based pet libraries, attach the extracted `spritesheet.webp` to a chat with custom pet support and ask to import it as a new pet. The ZIP contains only the manifest and image.
-
-**Upgrading**　Back up the old sheet and replace only `pyra-cel/spritesheet.webp`. For account-based libraries, ask to update the existing **焰 · 赛璐璐版** with the new sheet. The separate pixel-art edition can stay installed.
+Windows 10 / 11 独立程序沿用 v1.2.0。支持拖动、缩放和跟随鼠标。右键选择「指尖弹火」可播放完整动作。
 
 ## 动作与图集 · Sprite layout
 
-![Codex idle](preview/idle.gif)
+动态 WebP 共 166 帧，每帧 40 毫秒，循环 6.64 秒。前五行的同动作格同步更新，进入动作时可能从循环中途开始。第 0 行的中立姿势与第 5–10 行保留原有图像。下表列出每行使用的格数。
 
-The transparent WebP is 1536 × 2288 pixels. Each cell is 192 × 208 pixels. Rows and columns start at zero.
+The 1536 × 2288 atlas contains 192 × 208 cells. Its first five rows animate on a shared 25 fps timeline. Row and column indices start at zero.
 
-| Row | 动作 / State | Frames |
+| Row | 动作 / State | Cells |
 | --- | --- | --- |
 | 0 | 待机 / Idle | 6 + neutral at column 6 |
 | 1–2 | 向右跑、向左跑 / Run right, run left | 8 each |
@@ -49,21 +40,17 @@ The transparent WebP is 1536 × 2288 pixels. Each cell is 192 × 208 pixels. Row
 | 8 | 审查 / Review | 6 |
 | 9–10 | 视线 / Look clockwise from up | 16 at 22.5° intervals |
 
-## 编辑与打包 · Development
+## 校验与打包 · Development
 
-使用 Python 3.10 或更高版本及 Pillow。先拆帧，再编辑 `build/frames/` 里的透明 PNG，保持尺寸不变。`rebuild` 将编辑结果写入 `build/`，不会改写仓库中的原图。
+在仓库根目录运行以下命令。使用 Python 3.10+ 和支持动态 WebP 的 Pillow。
 
-Run from the repository root with Python 3.10+ in a virtual environment.
+    python -m pip install Pillow
+    python tools/pet.py check
+    python tools/pet.py pack
 
-```sh
-python -m pip install Pillow
-python tools/pet.py check
-python tools/pet.py unpack
-# Edit any of the 74 RGBA PNGs under build/frames/.
-python tools/pet.py rebuild
-```
+校验工具逐帧检查时长、透明格、同步和静态区。打包时保留原始 WebP，输出 build/Pyra-Motion.zip 与 build/SHA256SUMS。[旧版静态图集工具](https://github.com/hqc135/pyra-codex-pet/tree/v1.2.0/tools) 适用于 v1.2.0。
 
-To package the **original** WebP, run `python tools/pet.py pack`. Both packaging commands write `build/Pyra-Cel.zip` and `build/SHA256SUMS`. Save your edited build before running `pack`. To protect existing edits, `unpack` stops if `build/frames/` already exists.
+The pack command validates all 166 frames and preserves the original WebP bytes.
 
 ## 许可与致谢 · License and credits
 
