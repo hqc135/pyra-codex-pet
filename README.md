@@ -1,4 +1,16 @@
-# 焰 · 灵动版 | Pyra Motion for Codex
+# 焰 · 灵动版 | Pyra HD for Windows & Codex
+
+## Windows HD · v1.4.0
+
+**[下载 PyraHD.exe](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.4.0/PyraHD.exe)** · [高清 MP4 预览](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.4.0/PyraHD-Motion.mp4) · [使用和构建说明](windows/README.txt) · [源码](windows/) · [SHA-256](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.4.0/SHA256SUMS)
+
+![Windows 招手、跳跃与双向跑步](preview/windows-motion.gif)
+
+在 Windows 10 / 11 上运行 PyraHD.exe。单击看焰眨眼招手，双击让她跳起来。右键勾选「跟着鼠标走」可查看双向跑步和脚下火星，也可以点播「指尖弹火」。支持拖动与滚轮缩放。升级时先从托盘退出旧版，再替换程序，设置会保留。
+
+Run PyraHD.exe on Windows 10 or 11. Click to wave, double-click to jump, or enable cursor following from the context menu. Exit the old version before replacing the executable.
+
+## Codex · v1.3.0
 
 《异度神剑 2》焰的非官方 Q 版桌宠。v1.3.0 将指尖弹火、眨眼招手、跳跃和双向跑步放进同一张动态 WebP 图集。
 
@@ -15,12 +27,6 @@
 3. 播放效果取决于客户端对动态 WebP 的支持。如果只显示静态画面，可改用 [v1.2.0 赛璐璐版](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.2.0/Pyra-Cel.zip)。
 
 Extract both files into ~/.codex/pets/pyra-motion-hd/ or $CODEX_HOME/pets/pyra-motion-hd/. Select **焰 · 灵动版**. Keep the animated WebP intact. The earlier pyra-cel edition can remain installed.
-
-## Windows HD · v1.2.0
-
-[独立版下载](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.2.0/PyraHD.exe) · [使用和构建说明](windows/README.txt) · [源码](windows/)
-
-Windows 10 / 11 独立程序沿用 v1.2.0。支持拖动、缩放和跟随鼠标。右键选择「指尖弹火」可播放完整动作。
 
 ## 动作与图集 · Sprite layout
 

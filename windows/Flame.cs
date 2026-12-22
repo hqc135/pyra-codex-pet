@@ -5,8 +5,8 @@ using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 
 internal sealed partial class Surface {
-    public Surface(int height) {
-        int w=(int)Math.Round(height*.70)+4,h=(int)Math.Round(height*1.26)+4;
+    public Surface(int height,bool action=false) {
+        int w=(int)Math.Round(height*(action?1.04:.70))+4,h=(int)Math.Round(height*(action?1.35:1.26))+4;
         Size=new Size(w,h);
         var spec=new Win.Info{size=40,width=w,height=-h,planes=1,bits=32};
         DC=Win.CreateCompatibleDC(IntPtr.Zero);

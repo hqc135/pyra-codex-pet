@@ -37,7 +37,7 @@ sealed class Companion : Form
     readonly ContextMenuStrip menu=new ContextMenuStrip();
     readonly string prefs=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PyraHD","preferences.txt");
     NotifyIcon tray;
-    Surface fire; int fireHeight; ToolStripMenuItem autoFire,look,follow,pin,size,hide,normal,stand,original;
+    Surface action; int actionHeight; Surface fire; int fireHeight; ToolStripMenuItem autoFire,look,follow,pin,size,hide,normal,stand,original;
     bool pressing,dragging,hidden,paused,testing,hasFrame,dirty;
     long prev,saveAt,pausedUntil;
     Point down,anchor,lastPosition;
@@ -215,7 +215,15 @@ sealed class Companion : Form
         prev=watch.ElapsedMilliseconds;model.NextFire=prev+6200;loop.Start();
     }
     void Render(int id,bool force){
-        Surface surf=art.Get(id,model.Height);
+        Surface surf;
+        if(id>=10 && id<50){
+            if(action==null||actionHeight!=model.Height){
+                if(action!=null)action.Dispose();
+                action=new Surface(model.Height,true);actionHeight=model.Height;
+            }
+            action.ComposeAction(art,id/10,model.ActionMs,model.Height,model.Y-model.Height-work.Top);
+            surf=action;force=true;
+        }else surf=art.Get(id,model.Height);
         if(id>=120){
             if(fire==null || fireHeight!=model.Height){
                 if(fire!=null)fire.Dispose();
@@ -249,7 +257,7 @@ sealed class Companion : Form
         }
         int id=model.Step(mouse,work,now,dt);
         Render(id,false);
-        int delay=id>=120?24:model.Follow?16:model.Gaze?32:65;
+        int delay=id>=10 && id<50?16:id>=120?24:model.Follow?16:model.Gaze?32:65;
         if(loop.Interval!=delay)loop.Interval=delay;
     }
     protected override void OnMouseDown(MouseEventArgs e){
@@ -304,7 +312,7 @@ sealed class Companion : Form
     protected override void Dispose(bool disposing){
         if(disposing){
             if(tray!=null){tray.Visible=false;tray.Dispose();tray=null;}
-            loop.Dispose();menu.Dispose();art.Dispose();if(fire!=null)fire.Dispose();
+            loop.Dispose();menu.Dispose();art.Dispose();if(action!=null)action.Dispose();if(fire!=null)fire.Dispose();
         }
         base.Dispose(disposing);
     }

@@ -46,7 +46,7 @@ internal sealed partial class Motion {
         while(n>=Times[action][f])n-=Times[action][f++];
         return action==9?Look(f):action*10+f;
     }
-    public void Play(int row,long now){
+    public int ActionMs; public void Play(int row,long now){ ActionMs=0;
         Portrait=0;Playing=row;epoch=now;Stop();NextFire=now+27000;
     }
     public void Pause(long now,Point mouse){
@@ -64,7 +64,7 @@ internal sealed partial class Motion {
         if(Playing>=0){
             int duration=Totals[Playing];
             if(Playing==1||Playing==2||Playing==7)duration*=2;
-            if(now-epoch<duration)return Frame(Playing,now-epoch);
+            if(Playing>=1 && Playing<=4)duration=Playing<=2?1680:Playing==3?1120:960; if(now-epoch<duration){ ActionMs=(int)(now-epoch); return Frame(Playing,ActionMs); }
             Playing=-1;HoldUntil=now+320;
         }
         if(Follow && now>=HoldUntil){
@@ -73,7 +73,7 @@ internal sealed partial class Motion {
             if(distance<=radius*.80)Stop();
             else if(distance>radius*1.22 || side!=0){
                 if(side==0)side=mx>0?-1:1;
-                double edge=Height*.42+4;
+                double edge=Height*.46+4;
                 if(mouse.X+side*radius<area.Left+edge)side=1;
                 else if(mouse.X+side*radius>area.Right-edge)side=-1;
                 double tx=Clamp(mouse.X+side*radius,area.Left+edge,area.Right-edge);
@@ -92,7 +92,7 @@ internal sealed partial class Motion {
             }
         }else Stop();
         if(Portrait>0)return Portrait;
-        if(Vx*Vx+Vy*Vy>95*95)return Frame(Math.Abs(Vx)<30?(mx<0?2:1):(Vx<0?2:1),now);
+        if(Vx*Vx+Vy*Vy>95*95){ActionMs=(int)(now%420);return Frame(Math.Abs(Vx)<30?(mx<0?2:1):(Vx<0?2:1),now);}
         double gx=mouse.X-X,gy=mouse.Y-(Y-Height*.755);
         double len=Math.Sqrt(gx*gx+gy*gy);
         if(Gaze && now-LastMove<2250 && len>Height*.09){

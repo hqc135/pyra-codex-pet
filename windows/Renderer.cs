@@ -11,8 +11,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("焰 · Pyra HD")]
 [assembly: AssemblyProduct("Pyra HD Desktop Companion")]
 [assembly: AssemblyDescription("焰 · 高清桌宠  |  离线独立版")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 
 internal static class Win
 {
@@ -144,7 +144,16 @@ internal sealed class Library : IDisposable
             }
         }
         for(int i=0;i<4;i++)poses[120+i]=new Pose("fire"+i,692,0); poses[110]=new Pose("base",1150,0);
-        for(int i=0;i<8;i++)poses[130+i]=new Pose("hand"+i,746,0); poses[111]=new Pose("original",1371,0);
+        for(int i=0;i<8;i++)poses[130+i]=new Pose("hand"+i,746,0); for(int i=0;i<5;i++){
+            poses[150+i]=new Pose("m0"+i,680,0);
+            poses[155+i]=new Pose("m1"+i,675,0);
+        }
+        for(int i=0;i<6;i++){
+            poses[160+i]=new Pose("m2"+i,436,0);
+            poses[170+i]=new Pose("m2"+i,436,0);
+            poses[170+i].Art.RotateFlip(RotateFlipType.RotateNoneFlipX);
+        }
+        poses[111]=new Pose("original",1371,0);
     }
     public Surface Get(int id,int height){
         if(currentHeight!=height){Clear();currentHeight=height;}

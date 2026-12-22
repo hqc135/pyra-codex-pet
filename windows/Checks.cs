@@ -49,7 +49,29 @@ static class Checks {
         m.Resize(1800,area);Check(m.Height==1370,"large");
         Console.WriteLine("Motion, timers, 16 sectors, negative monitor coordinates, size bounds passed.");
         using(var lib=new Library()){
-            Check(lib.Count==87,"inventory");
+            foreach(int h in new[]{200,520,840}){
+                using(var layer=new Surface(h,true)){
+                    for(int r=1;r<=4;r++){
+                        int duration=r<=2?420:r==3?1120:960;
+                        for(int ms=0;ms<duration;ms+=40){
+                            layer.ComposeAction(lib,r,ms,h,500);
+                            using(var frame=Snapshot(layer)){
+                                for(int y=0;y<frame.Height;y++)
+                                    Check(frame.GetPixel(0,y).A==0 && frame.GetPixel(frame.Width-1,y).A==0,"side clip");
+                                for(int x=0;x<frame.Width;x++)
+                                    Check(frame.GetPixel(x,0).A==0 && frame.GetPixel(x,frame.Height-1).A==0,"vertical clip");
+                            }
+                            layer.ComposeAction(lib,r,ms,h,0);
+                            using(var frame=Snapshot(layer)){
+                                for(int x=0;x<frame.Width;x++)
+                                    Check(frame.GetPixel(x,frame.Height-h-4).A==0,"screen edge");
+                            }
+                        }
+                    }
+                }
+                Console.WriteLine("Motion bounds OK "+h);
+            }
+            Check(lib.Count==109,"inventory");
             var ids=new HashSet<int>();
             for(int row=0;row<=9;row++)
                 for(int ts=0;ts<Motion.Totals[row];ts+=20)ids.Add(Motion.Frame(row,ts));
