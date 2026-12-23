@@ -14,11 +14,13 @@
 
 ## 安装 · Installation
 
-1. 下载并解压 Pyra-Motion.zip，将 pet.json 和 spritesheet.webp 放到同一目录。Windows 默认目录为 %USERPROFILE%\.codex\pets\pyra-motion-hd\，其他平台为 ~/.codex/pets/pyra-motion-hd/。如设置了 CODEX_HOME，使用该目录下的 pets/pyra-motion-hd/。
-2. 打开 Codex 桌宠选择器，选择 **焰 · 灵动版**。此版本使用独立 ID，可与旧赛璐璐版和像素版共存。部分客户端会自动同步到账号宠物库。
-3. 播放效果取决于客户端对动态 WebP 的支持。如果只显示静态画面，可改用 [v1.2.0 赛璐璐版](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.2.0/Pyra-Cel.zip)。
+请使用上方的 **Pyra-Motion.zip**。GitHub 自动生成的 Source code 归档包含分仓前的项目文件。
 
-Extract both files into ~/.codex/pets/pyra-motion-hd/ or $CODEX_HOME/pets/pyra-motion-hd/. Select **焰 · 灵动版**. Keep the animated WebP intact. The earlier pyra-cel edition can remain installed.
+1. 下载并解压 `Pyra-Motion.zip`，将 `pet.json` 和 `spritesheet.webp` 放到同一目录。Windows 默认目录为 `%USERPROFILE%\.codex\pets\pyra-motion-hd\`，其他平台为 `~/.codex/pets/pyra-motion-hd/`。如设置了 CODEX_HOME，使用该目录下的 pets/pyra-motion-hd/。
+2. 打开 Codex 桌宠选择器，选择 **焰 · 灵动版**。此版本使用独立 ID，可与旧赛璐璐版和像素版共存。部分客户端会自动同步到账号宠物库。
+3. 播放效果取决于客户端对动态 WebP 的支持。如果只显示静态画面，可下载 [赛璐璐兼容版](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.3.0/Pyra-Cel.zip)，解压到 `~/.codex/pets/pyra-cel/`。
+
+Extract both files into `~/.codex/pets/pyra-motion-hd/` or `$CODEX_HOME/pets/pyra-motion-hd/`. Select **焰 · 灵动版**. Keep the animated WebP intact. The earlier pyra-cel edition can remain installed.
 
 ## 动作与图集 · Sprite layout
 
