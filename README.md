@@ -1,14 +1,6 @@
-# 焰 · 灵动版 | Pyra HD for Windows & Codex
+# 焰 · 灵动版 | Pyra Motion for Codex
 
-## Windows HD · v1.4.0
-
-**[下载 PyraHD.exe](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.4.0/PyraHD.exe)** · [高清 MP4 预览](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.4.0/PyraHD-Motion.mp4) · [使用和构建说明](windows/README.txt) · [源码](windows/) · [SHA-256](https://github.com/hqc135/pyra-codex-pet/releases/download/v1.4.0/SHA256SUMS)
-
-![Windows 招手、跳跃与双向跑步](preview/windows-motion.gif)
-
-在 Windows 10 / 11 上运行 PyraHD.exe。单击看焰眨眼招手，双击让她跳起来。右键勾选「跟着鼠标走」可查看双向跑步和脚下火星，也可以点播「指尖弹火」。支持拖动与滚轮缩放。升级时先从托盘退出旧版，再替换程序，设置会保留。
-
-Run PyraHD.exe on Windows 10 or 11. Click to wave, double-click to jump, or enable cursor following from the context menu. Exit the old version before replacing the executable.
+[Windows 独立版 ↗](https://github.com/hqc135/pyra-windows-pet) · 无需安装 Codex，可直接在 Windows 桌面运行。
 
 ## Codex · v1.3.0
 
@@ -60,8 +52,8 @@ The pack command validates all 166 frames and preserves the original WebP bytes.
 
 ## 许可与致谢 · License and credits
 
-Windows 源代码、工具代码和说明文档采用 [MIT 许可证](LICENSE)。本项目为 AI 辅助制作的非官方同人作品。角色、美术图集和预览图不在 MIT 授权范围内。焰与《异度神剑 2》的相关权利归各自权利人所有。
+工具代码和说明文档采用 [MIT 许可证](LICENSE)。本项目为 AI 辅助制作的非官方同人作品。角色、美术图集和预览图不在 MIT 授权范围内。焰与《异度神剑 2》的相关权利归各自权利人所有。
 
-The Windows source code, tooling and documentation are [MIT licensed](LICENSE). This unofficial fan project uses AI-assisted artwork. The character, artwork, and previews are excluded from the software license. All rights to Pyra and *Xenoblade Chronicles 2* remain with their respective owners. This project is unaffiliated with Nintendo, Monolith Soft, and OpenAI.
+The tooling and documentation are [MIT licensed](LICENSE). This unofficial fan project uses AI-assisted artwork. The character, artwork, and previews are excluded from the software license. All rights to Pyra and *Xenoblade Chronicles 2* remain with their respective owners. This project is unaffiliated with Nintendo, Monolith Soft, and OpenAI.
 
 [角色设计参考 · Character design notes](https://www.nintendo.com/jp/switch/adena/production-notes/index-17.html)
